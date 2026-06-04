@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python lessons/01-agent-loop-tools/agent.py)",
+      "Bash(python lessons/02-context-safety/context_safety.py)",
+      "Bash(python lessons/03-multiagent-evals/multi_agent.py)",
+      "Bash(python -X utf8 lessons/01-agent-loop-tools/agent.py)",
+      "Bash(python -X utf8 lessons/02-context-safety/context_safety.py)",
+      "Bash(python -X utf8 lessons/03-multiagent-evals/multi_agent.py)"
+    ]
+  }
+}
