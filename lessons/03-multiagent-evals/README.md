@@ -140,6 +140,24 @@ python multi_agent.py
 - ✅ 五个评估维度：成功率、效率、安全性、稳定性、恢复能力
 - ✅ Agent 之间的通信方式
 
+
+---
+
+## 🏭 工业级对照：打开 Fable 5 System Prompt
+
+你这一课做了 2 个 Agent（写作者 + 审查者）Pipeline 协作。工业级怎么做？打开 `lessons/05-real-world/CLAUDE-FABLE5-system-prompt.txt`：
+
+| 你的代码 | 工业级对应 | 在文件哪里 |
+|---|---|---|
+| `writer_agent()` + `reviewer_agent()` Pipeline | **Skills 系统**：6 个内置技能（docx/pdf/pptx/xlsx/frontend-design/product-self-knowledge），每个是"一个领域的专家知识模块" | 行 1544-1562 |
+| `shared_memory` 通信 | **MCP 编排策略**：`search_mcp_registry` → `suggest_connectors` → 用户选择 → 调用第三方 | 行 238-285 |
+| `reviewer_agent(code, strictness)` | Skills 的触发条件——"读取相关 SKILL.md 是强制性第一步"（行 290） | 行 286-420 |
+| 你决定"下一个该谁" | MCP 策略决定"什么时候直接调用、什么时候推荐、什么时候闭嘴" | 行 264-270 |
+
+**快速找**：搜索 `### available_skills`（行 1544）——看每个 Skill 的触发条件是怎么写的。这跟你 `reviewer_agent()` 里的 `strictness` 参数是同样的思想：**什么时候严格、什么时候宽松，都写清楚**。
+
+**关键差异**：你的多 Agent 是"启动另一个 AI"，Fable 5 的 Skills 是"注入一段专业知识文本"。效果类似，但 Skills 不消耗额外的 LLM 调用——它只是 context 里多了一段文字。这是一种更"轻量"的多 Agent 实现。
+
 ---
 
 下一课：[04-build-harness](../04-build-harness/README.md) — 把前三课所有的东西拼起来，做你第一个真正能用的 Harness。

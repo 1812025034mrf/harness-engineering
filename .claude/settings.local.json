@@ -6,7 +6,20 @@
       "Bash(python lessons/03-multiagent-evals/multi_agent.py)",
       "Bash(python -X utf8 lessons/01-agent-loop-tools/agent.py)",
       "Bash(python -X utf8 lessons/02-context-safety/context_safety.py)",
-      "Bash(python -X utf8 lessons/03-multiagent-evals/multi_agent.py)"
+      "Bash(python -X utf8 lessons/03-multiagent-evals/multi_agent.py)",
+      "WebSearch",
+      "Bash(where python *)",
+      "Read(//c/Users/18120/AppData/Local/Programs/**)",
+      "Read(//c/Program Files/**)",
+      "Read(//usr/**)",
+      "Bash(ls /c/Python*)",
+      "Bash(cmd.exe /c \"where python\")",
+      "Bash(/c/Users/18120/AppData/Local/Microsoft/WindowsApps/python --version)",
+      "Bash(/c/Users/18120/AppData/Local/Microsoft/WindowsApps/python3 --version)",
+      "Bash(npx skills *)",
+      "Bash(git remote *)",
+      "Bash(git push *)",
+      "Bash(cd *)"
     ]
   }
 }

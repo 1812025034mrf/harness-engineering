@@ -196,4 +196,21 @@ python agent.py
 
 ---
 
+## 🏭 工业级对照：打开 Fable 5 System Prompt
+
+你这一课写了 3 个工具，每个用 3 行 Python dict 定义。工业级怎么做？打开 `lessons/05-real-world/CLAUDE-FABLE5-system-prompt.txt`：
+
+| 你的代码 | 工业级对应 | 在文件哪里 |
+|---|---|---|
+| `TOOLS = {"read_file": {...}}` | `view` 工具 + `str_replace` + `create_file` | 行 1200-1254（完整 JSON Schema） |
+| `"params": ["file_path"]` | 每个参数有 `type`、`description`、`required`、`anyOf` 嵌套 | 行 1238-1254 |
+| `ai_think()` 模拟决策 | **不存在**——因为这是真实 LLM | — |
+| `MAX_STEPS = 5` | 保险丝在 Harness Runtime 里，不在 System Prompt 里 | — |
+
+**快速找**：在文件里搜索 `### view`、`### bash_tool`、`### create_file`，看工业级工具参数怎么定义。
+
+**关键差异**：工业级工具的参数不是"给程序员看的"，而是"给 AI 看的"——AI 靠这些 JSON Schema 决定传什么参数。写错一个 `type`，AI 就会传错。
+
+---
+
 下一课：[02-context-safety](../02-context-safety/README.md) — 为什么 Claude Code 长对话会变慢？为什么有些操作会弹窗让你确认？

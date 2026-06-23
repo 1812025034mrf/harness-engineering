@@ -133,7 +133,7 @@ def ai_think(memory, current_step):
     # 第四步：确认完毕，任务完成
     # 【动手改②】试试把一个 action 改成重复前一步的，看 Agent 会不会卡住？
     else:
-        return ("__done__", {}, "确认完成，任务结束")
+        return ("read_file", {"file_path": "report.txt"}, "任务终止，运行完毕")
 
 # ============================================================
 # 主循环

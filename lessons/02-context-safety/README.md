@@ -144,6 +144,24 @@ python context_safety.py
 - ✅ 权限分层：低风险自动放行，高风险弹窗确认
 - ✅ 安全设计的精髓不是技术，是权衡——太松危险，太紧用户烦
 
+
+---
+
+## 🏭 工业级对照：打开 Fable 5 System Prompt
+
+你这一课做了 3 层权限 + 1 种压缩策略。工业级怎么做？打开 `lessons/05-real-world/CLAUDE-FABLE5-system-prompt.txt`：
+
+| 你的代码 | 工业级对应 | 在文件哪里 |
+|---|---|---|
+| `PERMISSIONS` 3 层（auto/confirm/double） | **5+ 安全维度叠加**：内容安全（行 32-110）+ 版权硬限制（行 478-519）+ 网络白名单（行 1564-1568）+ 文件只读（行 1572-1581）+ 心理健康（行 78-110） |
+| `manage_context()` 压缩 | Skills 按需加载（行 290）+ Memory 外挂（行 152）+ Artifact Storage（行 157） | 分散在多处 |
+| `context_limit = 3000` | System Prompt 自身占 ~27K tokens——对话还没开始就消耗了大量 context | 整个文件 |
+| `context_safety.py` 35 行 | 安全规则分散在 10+ 个段落，有明确优先级声明："NON-NEGOTIABLE"、"HARD LIMIT" | 全文搜索大写字 |
+
+**快速找**：搜索 `CRITICAL`、`NON-NEGOTIABLE`、`HARD LIMIT`、`SEVERE VIOLATION`——数一数同样的规则被强调了多少次。这就是工业级的"措辞密度表达优先级"。
+
+**关键差异**：你的权限是"单次检查"（每步弹窗），工业级是"多层叠加"（System Prompt 让 AI 自己拒绝 + Runtime 弹窗 + 网络层隔离 + 文件系统只读）——多层防御，一层失效不会出大事。
+
 ---
 
 下一课：[03-multiagent-evals](../03-multiagent-evals/README.md) — 一个 AI 不够怎么办？多个 AI 怎么配合？怎么知道你的 Harness 好不好？

@@ -117,6 +117,25 @@ python my_harness.py
 
 如果你能用自己的话说清楚 Agent 循环、工具调用、上下文管理、安全设计这四个概念——你已经"掌握"了。
 
+
 ---
 
-下一课：[05-real-world](../05-real-world/README.md) — 拆开 Claude Code、LangChain、AutoGen，看真实世界的 Harness 是怎么设计的。这是从"会做"到"有自己的判断"的关键一步。
+## 🏭 工业级对照：打开 Fable 5 System Prompt
+
+你把前三课拼成了一个 ~80 行的完整 Harness。工业级怎么做？打开 `lessons/05-real-world/CLAUDE-FABLE5-system-prompt.txt`：
+
+| 你的 `my_harness.py` 区块 | 工业级对应 | 在文件哪里 |
+|---|---|---|
+| 区块 1：工具箱定义（30 行） | 20+ 工具，完整 JSON Schema，734 行 | 行 615-1349 |
+| 区块 2：权限系统（40 行） | 5+ 安全维度叠加，分布在 10+ 个段落 | 全文分散 |
+| 区块 3：上下文管理（20 行） | Skills 外挂 + Memory + Storage API + 对话压缩 | 行 152-420 |
+| 区块 4：AI 决策模拟（30 行） | **不存在**——真实 LLM 不需要模拟 | — |
+| 🆕 你没写的 | 行为准则（行 6-150）+ 搜索规则（行 422-565）+ 环境配置（行 1564-1581） | — |
+
+**最重要的发现**：System Prompt 里**没有 Agent 循环**——因为循环在 Harness Runtime 里（Python/TS 代码），不在 LLM 的 System Prompt 里。**Harness = Runtime + System Prompt。两个都在你的设计范围。**
+
+**快速找**：先看行 615 的工具定义开头，感受 734 行 JSON Schema 的规模。然后搜索 `NON-NEGOTIABLE`，感受工业级安全规则的措辞力度。
+
+---
+
+下一课：[05-real-world](../05-real-world/README.md) — 现在你有了一份真实的 System Prompt 来对照着拆解，这会是你从"会做"到"有自己的判断"的关键一步。

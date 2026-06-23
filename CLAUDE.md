@@ -8,6 +8,11 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 目标：学完之后能看懂任何 AI Agent 产品的架构——循环怎么转、工具怎么设计、安全边界在哪。
 
+## 核心参考资料
+
+**`lessons/05-real-world/CLAUDE-FABLE5-system-prompt.txt`**（1586 行）
+这是 Anthropic Claude Fable 5 模型的完整 System Prompt，是整个课程的"工业级对照标本"。每课的 README 末尾都有"🏭 工业级对照"小节，指向这份文件中的对应内容。第 5 课的 README 以这份文件为主线进行了完整拆解。
+
 ## 运行命令
 
 ```bash
@@ -56,6 +61,8 @@ python -X utf8 lessons/01-agent-loop-tools/agent.py
   │
 第5课：拆解真实世界                  ← 纯分析，无代码
        Claude Code / LangChain / AutoGen
+       🆕 含 Claude Fable 5 完整 System Prompt（1586行）拆解
+       🆕 前4课 README 均添加"工业级对照"小节
 ```
 
 ### 核心架构模式
