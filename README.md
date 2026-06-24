@@ -1,6 +1,6 @@
 # 🏗️ Harness 工程 — 从零到能自己设计 AI Agent 系统
 
-> 一个月。12 小时。5 课。150 行代码。你不需要会编程。
+> 一个月。6 课 + 费曼导读。你不需要会编程。
 
 ---
 
@@ -45,7 +45,7 @@ python agent.py    # 先跑
 
 ---
 
-## 路线图（5 课 × ~2 小时 = ~12 小时）
+## 路线图（6 课 + 费曼导读）
 
 | 课 | 内容 | 为什么重要 | 代码量 |
 |---|------|-----------|--------|
@@ -54,6 +54,8 @@ python agent.py    # 先跑
 | 03 | 多 Agent 协作 + 评估 | 一个 AI 不够用，多个 AI 怎么配合？怎么判断好坏？ | 40 行 |
 | 04 | 动手搭建 | 整合前三课，做出你第一个完整的 Harness | 80 行 |
 | 05 | 拆解真实世界 | 剖开 Claude Code、LangChain、AutoGen 看它们的设计 | 0 行（纯分析） |
+| 06 | 拆解 Codewhale | 用前 5 课的框架解剖你正在用的 AI 系统（完整 Runtime 样本） | 0 行（纯分析） |
+| 📖 | **费曼导读** — 给三年级小朋友的 Harness 说明书 | 另一种方式理解全部概念——Prompt → Context → Harness | 0 行（通俗讲解） |
 
 ---
 
@@ -77,7 +79,7 @@ python agent.py    # 先跑
 
 ## 我对你的承诺
 
-五课学完，你能：
+全部学完，你能：
 
 1. 看懂任何一个 AI Agent 产品的架构（循环怎么转、工具怎么设计、安全边界在哪）
 2. 跟业内人士聊 "Agent Loop" "Tool Use" "Context Window" "Human-in-the-loop" 时有自己的观点
@@ -94,5 +96,9 @@ cat README.md
 ```
 
 现在就去第一课 👉 [01-agent-loop-tools/README.md](lessons/01-agent-loop-tools/README.md)
+
+> 💡 **零基础？** 先看 [给三年级小朋友的 Harness 说明书](lessons/self-harness-3rd-grade.md)（费曼学习法版），15 分钟读完全部概念，再回到第 1 课开始写代码。
+
+> 🐳 **学完前 5 课？** 直接去第六课 [拆解 Codewhale](lessons/06-codewhale-anatomy/README.md)，用你的框架解剖你正在用的 AI 系统。
 
 🤖 这套课程就是用 Claude Code（一个顶级 AI Harness）写的。你一边学，一边就在用它——顺便看看它是怎么运转的。

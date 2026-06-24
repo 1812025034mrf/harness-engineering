@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## 项目概述
 
-这是一个 **AI Agent Harness 工程自学课程**，面向零编程基础的人。5 课从 Agent 循环一直讲到拆解真实世界的 Harness（Claude Code、LangChain、AutoGen）。
+这是一个 **AI Agent Harness 工程自学课程**，面向零编程基础的人。6 课从 Agent 循环一直讲到拆解真实世界的 Harness（Claude Code、LangChain、AutoGen、Codewhale），外加一份费曼学习法导读。
 
 目标：学完之后能看懂任何 AI Agent 产品的架构——循环怎么转、工具怎么设计、安全边界在哪。
 
@@ -12,6 +12,12 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 **`lessons/05-real-world/CLAUDE-FABLE5-system-prompt.txt`**（1586 行）
 这是 Anthropic Claude Fable 5 模型的完整 System Prompt，是整个课程的"工业级对照标本"。每课的 README 末尾都有"🏭 工业级对照"小节，指向这份文件中的对应内容。第 5 课的 README 以这份文件为主线进行了完整拆解。
+
+**`lessons/06-codewhale-anatomy/CODEWHALE-system-prompt.txt`**
+另一个顶级 AI Harness 的完整 System Prompt，第 6 课以此为标本进行解剖。
+
+**`lessons/self-harness-3rd-grade.md`**
+费曼学习法版：用三年级小朋友能听懂的语言讲完全部 Harness 概念。零基础的最佳入口。
 
 ## 运行命令
 
@@ -40,7 +46,7 @@ python -X utf8 lessons/01-agent-loop-tools/agent.py
 
 ### 课程递进关系
 
-五课按"零件 → 组装 → 拆解真货"的顺序递进：
+课程按"零件 → 组装 → 拆解真货"的顺序递进：
 
 ```
 第1课：Agent 循环 + 工具调用         ← Harness 的心脏（40行）
@@ -60,9 +66,16 @@ python -X utf8 lessons/01-agent-loop-tools/agent.py
   │    fileops_harness.py：真实 Claude API 驱动
   │
 第5课：拆解真实世界                  ← 纯分析，无代码
-       Claude Code / LangChain / AutoGen
-       🆕 含 Claude Fable 5 完整 System Prompt（1586行）拆解
-       🆕 前4课 README 均添加"工业级对照"小节
+  │    Claude Code / LangChain / AutoGen
+  │    含 Claude Fable 5 完整 System Prompt（1586行）拆解
+  │
+第6课：拆解 Codewhale                ← 纯分析，无代码
+  │    解剖你正在用的 AI 系统——它既是 Harness 又是你对话的工具
+  │    含 Codewhale 完整 System Prompt 逐层拆解
+  │
+📖 费曼导读：给三年级小朋友的说明书 ← 零代码，纯白话
+       Prompt → Context → Harness 三种工程，15 分钟读完
+       零基础的最佳入口——先看它，再看第 1 课代码
 ```
 
 ### 核心架构模式
